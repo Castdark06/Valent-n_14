@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ximena, ¿quieres ser mi Valentín? 💘</title>
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg,#1a1033,#2b145f);
+      color:#fff;
+      overflow:hidden;
+    }
+    .card{
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      padding:32px;
+      max-width:820px;
+      width:100%;
+      box-shadow:0 20px 60px rgba(0,0,0,.4);
+      border:1px solid rgba(255,255,255,.2);
+      text-align:center;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-size:14px;
+      margin-bottom:12px;
+    }
+    h1{
+      font-size:clamp(28px,4vw,42px);
+      margin:10px 0;
+    }
+    p{
+      color:#e6ddff;
+      font-size:clamp(15px,2vw,18px);
+      line-height:1.6;
+    }
+    .heart{
+      font-size:90px;
+      animation:pulse 1.3s infinite;
+      margin:20px 0;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.1);}
+    }
+    .actions{
+      margin-top:24px;
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    button{
+      padding:14px 22px;
+      border-radius:16px;
+      border:none;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .yes{
+      background:#ff4d8d;
+      color:white;
+    }
+    .no{
+      background:rgba(255,255,255,.15);
+      color:white;
+      border:1px solid rgba(255,255,255,.3);
+    }
+    footer{
+      margin-top:20px;
+      font-size:13px;
+      color:#d6cfff;
+    }
+    /* corazones flotantes */
+    .heart-float{
+      position:fixed;
+      bottom:-10vh;
+      animation:floatUp linear infinite;
+      opacity:.8;
+    }
+    @keyframes floatUp{
+      from{transform:translateY(0);}
+      to{transform:translateY(-120vh);}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="badge">💌 14 de febrero</div>
+  <h1>Ximena Mejía 💖</h1>
+
+  <p>
+    Este día quiero hacerte una pregunta muy especial.<br>
+    No es algo complicado, solo algo que sale del corazón.
+  </p>
+
+  <div class="heart">❤️</div>
+
+  <h1>¿Quieres ser mi Valentín?</h1>
+
+  <p>
+    Prometo risas, momentos bonitos, un detalle especial y seguir
+    construyendo recuerdos contigo. 💕
+  </p>
+
+  <div class="actions">
+    <button class="yes" onclick="acepta()">Sí 💖</button>
+    <button class="no" onmouseover="mover(this)">No 🙈</button>
+  </div>
+
+  <footer>
+    — Con todo mi cariño,<br>
+    <strong>Marvin Castillo</strong>
+  </footer>
+</div>
+
+<script>
+  function acepta(){
+    alert("💞 ¡Siiii! Entonces queda oficial 💞\n\nEste 14 de febrero es nuestro, Ximena ❤️");
+    lanzarCorazones();
+  }
+
+  function mover(btn){
+    const x = Math.random()*200 - 100;
+    const y = Math.random()*120 - 60;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+  }
+
+  function lanzarCorazones(){
+    for(let i=0;i<25;i++){
+      const h = document.createElement("div");
+      h.className="heart-float";
+      h.innerText="💗";
+      h.style.left=Math.random()*100+"vw";
+      h.style.fontSize=(16+Math.random()*30)+"px";
+      h.style.animationDuration=(4+Math.random()*5)+"s";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),8000);
+    }
+  }
+</script>
+
+</body>
+</html>
